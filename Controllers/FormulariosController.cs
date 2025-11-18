@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebApi.Model;
+using WebApi.Repository;
 using WebApi.ViewModel;
 
 namespace WebApi.Controllers
@@ -8,6 +9,7 @@ namespace WebApi.Controllers
     [Route("api/v1/formularios")]
     public class FormulariosController : ControllerBase
     {
+        private ChamadoRepository _chamadoRepository { get; set; }
         private readonly IFormulariosRepository _formulariosRepository;
 
         public FormulariosController(IFormulariosRepository formulariosRepository)
@@ -18,13 +20,15 @@ namespace WebApi.Controllers
         [HttpPost]
         public IActionResult Add(FormulariosViewModel formularioView)
         {
-            var formulario = new FormularioCliente(formularioView.Nome,
-                formularioView.Empresa,
-                formularioView.Email,
-                formularioView.Telefone,
-                formularioView.Categoria,
-                formularioView.Descricao
+            var formulario = new FormularioCliente(formularioView.Nome!,
+                formularioView.Empresa!,
+                formularioView.Email!,
+                formularioView.Telefone!,
+                formularioView.Categoria!,
+                formularioView.Descricao!
             );
+            formulario.DataCriacao = DateTime.Now;
+            formulario.NumeroProtocolo = _chamadoRepository.GerarProtocolo();
             _formulariosRepository.Add(formulario);
 
             return Ok();
