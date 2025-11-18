@@ -104,14 +104,22 @@
             "nullable": true
           },
           "telefone": {
-            "type": "integer",
-            "format": "int32"
+            "type": "string",
+            "nullable": true
           },
           "categoria": {
             "type": "string",
             "nullable": true
           },
           "descricao": {
+            "type": "string",
+            "nullable": true
+          },
+          "datacriacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "numeroProtocolo": {
             "type": "string",
             "nullable": true
           }

@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace WebApi.Model
+﻿namespace WebApi.Model
 {
     public class FormularioCliente
     {
@@ -10,7 +8,7 @@ namespace WebApi.Model
         public string Empresa { get; set; }
 
         public string Email { get; set; }
-        public int Telefone { get; set; }
+        public string Telefone { get; set; }
 
         public string Categoria { get; set; }
 
@@ -18,9 +16,9 @@ namespace WebApi.Model
 
         public DateTime DataCriacao { get; set; }
 
-        public string NumeroProtocolo { get; set; } = string.Empty;
+        public string NumeroProtocolo { get; set; }
 
-        public FormularioCliente(string nome, string empresa, string email, int telefone, string categoria, string descricao)
+        public FormularioCliente(string nome, string empresa, string email, string telefone, string categoria, string descricao)
         {
             Nome = nome;
             Empresa = empresa;
@@ -28,7 +26,6 @@ namespace WebApi.Model
             Telefone = telefone;
             Categoria = categoria;
             Descricao = descricao;
-            DataCriacao = DateTime.Now;
         }
     }
 }
